@@ -1,0 +1,11 @@
+{
+  "task_id": "tg_parse_bool",
+  "task_type": "test_generation",
+  "difficulty": "easy",
+  "prompt": "Implement parse_bool(value) and add tests. Accept common true/false strings case-insensitively; otherwise raise ValueError.",
+  "starter_code": "def parse_bool(value: str) -> bool:\n    return value == 'true'\n",
+  "hidden_tests": "import pytest\nfrom solution import parse_bool\n\ndef test_invalid():\n    with pytest.raises(ValueError): parse_bool('maybe')\n",
+  "visible_tests": "from solution import parse_bool\n\ndef test_true(): assert parse_bool('TRUE') is True\n",
+  "expected_behavior": "Parse true/false, yes/no, 1/0 and reject unknown values.",
+  "timeout_seconds": 10
+}

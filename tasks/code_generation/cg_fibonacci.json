@@ -1,0 +1,11 @@
+{
+  "task_id": "cg_fibonacci",
+  "task_type": "code_generation",
+  "difficulty": "easy",
+  "prompt": "Implement fibonacci(n) returning the nth Fibonacci number. Reject negative n with ValueError.",
+  "starter_code": "def fibonacci(n: int) -> int:\n    pass\n",
+  "hidden_tests": "import pytest\nfrom solution import fibonacci\n\ndef test_negative():\n    with pytest.raises(ValueError):\n        fibonacci(-1)\n",
+  "visible_tests": "import pytest\nfrom solution import fibonacci\n\ndef test_values():\n    assert [fibonacci(i) for i in range(7)] == [0, 1, 1, 2, 3, 5, 8]\n",
+  "expected_behavior": "Compute Fibonacci numbers iteratively and validate input.",
+  "timeout_seconds": 10
+}

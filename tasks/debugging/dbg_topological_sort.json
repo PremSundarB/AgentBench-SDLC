@@ -1,0 +1,11 @@
+{
+  "task_id": "dbg_topological_sort",
+  "task_type": "debugging",
+  "difficulty": "hard",
+  "prompt": "Fix topological_sort to return a valid ordering and raise ValueError when a cycle exists.",
+  "starter_code": "def topological_sort(graph: dict[str, list[str]]) -> list[str]:\n    visited=set(); result=[]\n    def visit(node):\n        if node in visited: return\n        visited.add(node)\n        for child in graph.get(node, []): visit(child)\n        result.append(node)\n    for node in graph: visit(node)\n    return result\n",
+  "hidden_tests": "import pytest\nfrom solution import topological_sort\n\ndef test_cycle():\n    with pytest.raises(ValueError): topological_sort({'a':['b'],'b':['a']})\n",
+  "visible_tests": "from solution import topological_sort\n\ndef test_order():\n    order=topological_sort({'a':['b'],'b':[]})\n    assert order.index('a') < order.index('b')\n",
+  "expected_behavior": "Return dependency-before-dependent ordering according to graph edges and detect cycles.",
+  "timeout_seconds": 10
+}

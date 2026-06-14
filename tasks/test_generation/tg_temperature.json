@@ -1,0 +1,11 @@
+{
+  "task_id": "tg_temperature",
+  "task_type": "test_generation",
+  "difficulty": "medium",
+  "prompt": "Implement celsius_to_fahrenheit(value) with numeric validation and comprehensive pytest coverage.",
+  "starter_code": "def celsius_to_fahrenheit(value):\n    return value * 9 / 5 + 32\n",
+  "hidden_tests": "import pytest\nfrom solution import celsius_to_fahrenheit\n\ndef test_invalid():\n    with pytest.raises(TypeError): celsius_to_fahrenheit('0')\n",
+  "visible_tests": "from solution import celsius_to_fahrenheit\n\ndef test_freezing(): assert celsius_to_fahrenheit(0) == 32\n",
+  "expected_behavior": "Convert int or float values and reject booleans and non-numeric values.",
+  "timeout_seconds": 10
+}

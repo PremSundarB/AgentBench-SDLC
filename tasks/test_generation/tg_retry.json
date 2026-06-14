@@ -1,0 +1,11 @@
+{
+  "task_id": "tg_retry",
+  "task_type": "test_generation",
+  "difficulty": "medium",
+  "prompt": "Implement retry(operation, attempts) and tests. Return first success, retry exceptions, then re-raise the last exception.",
+  "starter_code": "def retry(operation, attempts: int):\n    return operation()\n",
+  "hidden_tests": "import pytest\nfrom solution import retry\n\ndef test_retries():\n    calls=[]\n    def op():\n        calls.append(1)\n        if len(calls)<3: raise RuntimeError('x')\n        return 7\n    assert retry(op,3)==7 and len(calls)==3\n",
+  "visible_tests": "from solution import retry\n\ndef test_success(): assert retry(lambda: 4, 2) == 4\n",
+  "expected_behavior": "Retry failures up to attempts and validate attempts is positive.",
+  "timeout_seconds": 10
+}

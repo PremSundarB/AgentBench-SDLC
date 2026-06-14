@@ -1,0 +1,11 @@
+{
+  "task_id": "cg_lru_cache",
+  "task_type": "code_generation",
+  "difficulty": "hard",
+  "prompt": "Implement an LRUCache with get(key) returning -1 when missing and put(key, value), both O(1).",
+  "starter_code": "class LRUCache:\n    def __init__(self, capacity: int):\n        pass\n\n    def get(self, key: int) -> int:\n        pass\n\n    def put(self, key: int, value: int) -> None:\n        pass\n",
+  "hidden_tests": "import pytest\nfrom solution import LRUCache\n\ndef test_zero_capacity():\n    c=LRUCache(0); c.put(1,1); assert c.get(1)==-1\n",
+  "visible_tests": "from solution import LRUCache\n\ndef test_eviction():\n    c=LRUCache(2); c.put(1,1); c.put(2,2)\n    assert c.get(1)==1\n    c.put(3,3)\n    assert c.get(2)==-1\n",
+  "expected_behavior": "Maintain least-recently-used eviction in constant time.",
+  "timeout_seconds": 10
+}

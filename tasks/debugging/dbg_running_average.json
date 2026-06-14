@@ -1,0 +1,11 @@
+{
+  "task_id": "dbg_running_average",
+  "task_type": "debugging",
+  "difficulty": "medium",
+  "prompt": "Fix RunningAverage so instances do not share observations and mean() is safe before add().",
+  "starter_code": "class RunningAverage:\n    values = []\n    def add(self, value: float) -> None:\n        self.values.append(value)\n    def mean(self) -> float:\n        return sum(self.values) / len(self.values)\n",
+  "hidden_tests": "from solution import RunningAverage\n\ndef test_isolation_and_empty():\n    a=RunningAverage(); b=RunningAverage(); a.add(3)\n    assert b.mean()==0.0\n",
+  "visible_tests": "from solution import RunningAverage\n\ndef test_mean():\n    r=RunningAverage(); r.add(2); r.add(4); assert r.mean()==3\n",
+  "expected_behavior": "Use instance state and return 0.0 for an empty average.",
+  "timeout_seconds": 10
+}

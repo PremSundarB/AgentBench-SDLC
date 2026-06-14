@@ -1,0 +1,11 @@
+{
+  "task_id": "opt_prefix_sums",
+  "task_type": "performance_optimization",
+  "difficulty": "easy",
+  "prompt": "Optimize range_sums so each query is O(1) after preprocessing.",
+  "starter_code": "def range_sums(items, queries):\n    return [sum(items[start:end]) for start, end in queries]\n",
+  "hidden_tests": "from solution import range_sums\n\ndef test_empty(): assert range_sums([],[(0,0)]) == [0]\n",
+  "visible_tests": "from solution import range_sums\n\ndef test_ranges(): assert range_sums([1,2,3,4],[(0,2),(1,4)]) == [3,9]\n",
+  "expected_behavior": "Use prefix sums while preserving half-open range semantics.",
+  "timeout_seconds": 10
+}

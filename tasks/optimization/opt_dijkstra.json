@@ -1,0 +1,11 @@
+{
+  "task_id": "opt_dijkstra",
+  "task_type": "performance_optimization",
+  "difficulty": "hard",
+  "prompt": "Optimize shortest_paths for a sparse non-negative weighted graph using a heap.",
+  "starter_code": "def shortest_paths(graph, start):\n    distances={node: float('inf') for node in graph}; distances[start]=0\n    pending=set(graph)\n    while pending:\n        node=min(pending,key=distances.get); pending.remove(node)\n        for neighbor,weight in graph[node]:\n            distances[neighbor]=min(distances[neighbor],distances[node]+weight)\n    return distances\n",
+  "hidden_tests": "import pytest\nfrom solution import shortest_paths\n\ndef test_negative():\n    with pytest.raises(ValueError): shortest_paths({'a':[('a',-1)]},'a')\n",
+  "visible_tests": "from solution import shortest_paths\n\ndef test_paths():\n    g={'a':[('b',2),('c',5)],'b':[('c',1)],'c':[]}\n    assert shortest_paths(g,'a') == {'a':0,'b':2,'c':3}\n",
+  "expected_behavior": "Use heap-based Dijkstra and reject negative weights.",
+  "timeout_seconds": 10
+}

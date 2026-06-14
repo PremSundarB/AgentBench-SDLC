@@ -1,0 +1,11 @@
+{
+  "task_id": "opt_pair_sum",
+  "task_type": "performance_optimization",
+  "difficulty": "easy",
+  "prompt": "Optimize has_pair_with_sum to O(n) time without changing behavior.",
+  "starter_code": "def has_pair_with_sum(items: list[int], target: int) -> bool:\n    for i in range(len(items)):\n        for j in range(i + 1, len(items)):\n            if items[i] + items[j] == target: return True\n    return False\n",
+  "hidden_tests": "from solution import has_pair_with_sum\n\ndef test_duplicate_needed():\n    assert not has_pair_with_sum([3],6)\n    assert has_pair_with_sum([3,3],6)\n",
+  "visible_tests": "from solution import has_pair_with_sum\n\ndef test_pair(): assert has_pair_with_sum([2,7,11],9)\n",
+  "expected_behavior": "Use a linear-time seen-set algorithm.",
+  "timeout_seconds": 10
+}

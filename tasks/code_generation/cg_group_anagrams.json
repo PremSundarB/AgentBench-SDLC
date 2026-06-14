@@ -1,0 +1,11 @@
+{
+  "task_id": "cg_group_anagrams",
+  "task_type": "code_generation",
+  "difficulty": "medium",
+  "prompt": "Implement group_anagrams(words). Return groups sorted by their first word and words sorted within each group.",
+  "starter_code": "def group_anagrams(words: list[str]) -> list[list[str]]:\n    pass\n",
+  "hidden_tests": "from solution import group_anagrams\n\ndef test_empty_and_duplicates():\n    assert group_anagrams([]) == []\n    assert group_anagrams(['a','a']) == [['a','a']]\n",
+  "visible_tests": "from solution import group_anagrams\n\ndef test_groups():\n    assert group_anagrams(['tea','eat','bat']) == [['bat'], ['eat','tea']]\n",
+  "expected_behavior": "Group anagrams deterministically.",
+  "timeout_seconds": 10
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentbench-sdlc.local/schemas/task.json",
+  "title": "AgentBench SDLC Task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id", "task_type", "difficulty", "prompt", "starter_code",
+    "hidden_tests", "visible_tests", "expected_behavior", "timeout_seconds"
+  ],
+  "properties": {
+    "task_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]+$"},
+    "task_type": {
+      "enum": ["code_generation", "debugging", "test_generation", "performance_optimization"]
+    },
+    "difficulty": {"enum": ["easy", "medium", "hard"]},
+    "prompt": {"type": "string", "minLength": 10},
+    "starter_code": {"type": "string"},
+    "hidden_tests": {"type": "string"},
+    "visible_tests": {"type": "string"},
+    "expected_behavior": {"type": "string", "minLength": 5},
+    "timeout_seconds": {"type": "integer", "minimum": 1, "maximum": 120}
+  }
+}
+

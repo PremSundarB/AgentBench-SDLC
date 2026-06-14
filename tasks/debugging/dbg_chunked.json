@@ -1,0 +1,11 @@
+{
+  "task_id": "dbg_chunked",
+  "task_type": "debugging",
+  "difficulty": "medium",
+  "prompt": "Fix chunked to split a sequence into chunks and reject non-positive sizes.",
+  "starter_code": "def chunked(items, size):\n    return [items[i:i + size] for i in range(0, len(items) - 1, size)]\n",
+  "hidden_tests": "import pytest\nfrom solution import chunked\n\ndef test_bad_size():\n    with pytest.raises(ValueError): chunked([1], 0)\n",
+  "visible_tests": "from solution import chunked\n\ndef test_chunks():\n    assert chunked([1,2,3,4,5], 2) == [[1,2],[3,4],[5]]\n",
+  "expected_behavior": "Include trailing items and validate chunk size.",
+  "timeout_seconds": 10
+}

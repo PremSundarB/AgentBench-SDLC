@@ -1,0 +1,11 @@
+{
+  "task_id": "opt_longest_unique",
+  "task_type": "performance_optimization",
+  "difficulty": "medium",
+  "prompt": "Optimize longest_unique_substring_length from cubic behavior to O(n).",
+  "starter_code": "def longest_unique_substring_length(text: str) -> int:\n    best=0\n    for i in range(len(text)):\n        for j in range(i+1,len(text)+1):\n            if len(set(text[i:j])) == j-i: best=max(best,j-i)\n    return best\n",
+  "hidden_tests": "from solution import longest_unique_substring_length\n\ndef test_unicode(): assert longest_unique_substring_length('aébcé') == 4\n",
+  "visible_tests": "from solution import longest_unique_substring_length\n\ndef test_value(): assert longest_unique_substring_length('abcabcbb') == 3\n",
+  "expected_behavior": "Use a linear sliding window.",
+  "timeout_seconds": 10
+}

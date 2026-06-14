@@ -1,0 +1,11 @@
+{
+  "task_id": "tg_slugify",
+  "task_type": "test_generation",
+  "difficulty": "easy",
+  "prompt": "Write a robust implementation and pytest tests for slugify(text): lowercase words joined by hyphens, stripping punctuation.",
+  "starter_code": "def slugify(text: str) -> str:\n    return text.lower().replace(' ', '-')\n",
+  "hidden_tests": "from solution import slugify\n\ndef test_punctuation_spacing():\n    assert slugify(' Hello,   AI! ') == 'hello-ai'\n",
+  "visible_tests": "from solution import slugify\n\ndef test_basic():\n    assert slugify('Hello World') == 'hello-world'\n",
+  "expected_behavior": "Produce clean ASCII-style lowercase slugs and include meaningful tests.",
+  "timeout_seconds": 10
+}

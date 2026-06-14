@@ -1,0 +1,11 @@
+{
+  "task_id": "tg_bank_account",
+  "task_type": "test_generation",
+  "difficulty": "hard",
+  "prompt": "Complete BankAccount and provide tests for deposits, withdrawals, and validation.",
+  "starter_code": "class BankAccount:\n    def __init__(self, balance: float = 0): self.balance = balance\n    def deposit(self, amount: float) -> None: self.balance += amount\n    def withdraw(self, amount: float) -> None: self.balance -= amount\n",
+  "hidden_tests": "import pytest\nfrom solution import BankAccount\n\ndef test_overdraft():\n    with pytest.raises(ValueError): BankAccount(2).withdraw(3)\n",
+  "visible_tests": "import pytest\nfrom solution import BankAccount\n\ndef test_balance():\n    a=BankAccount(); a.deposit(10); a.withdraw(3); assert a.balance==7\n",
+  "expected_behavior": "Reject non-positive transactions and overdrafts while preserving balance.",
+  "timeout_seconds": 10
+}

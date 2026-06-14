@@ -1,0 +1,11 @@
+{
+  "task_id": "cg_reverse_words",
+  "task_type": "code_generation",
+  "difficulty": "easy",
+  "prompt": "Implement reverse_words(text) that reverses word order while collapsing whitespace.",
+  "starter_code": "def reverse_words(text: str) -> str:\n    pass\n",
+  "hidden_tests": "from solution import reverse_words\n\ndef test_whitespace():\n    assert reverse_words('  one   two ') == 'two one'\n",
+  "visible_tests": "from solution import reverse_words\n\ndef test_basic():\n    assert reverse_words('agent builds code') == 'code builds agent'\n",
+  "expected_behavior": "Return words in reverse order with single spaces.",
+  "timeout_seconds": 10
+}

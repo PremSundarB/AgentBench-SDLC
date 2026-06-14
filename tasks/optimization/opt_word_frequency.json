@@ -1,0 +1,11 @@
+{
+  "task_id": "opt_word_frequency",
+  "task_type": "performance_optimization",
+  "difficulty": "medium",
+  "prompt": "Optimize word_frequencies to avoid repeatedly counting the full input.",
+  "starter_code": "def word_frequencies(words: list[str]) -> dict[str, int]:\n    return {word: words.count(word) for word in words}\n",
+  "hidden_tests": "from solution import word_frequencies\n\ndef test_empty(): assert word_frequencies([]) == {}\n",
+  "visible_tests": "from solution import word_frequencies\n\ndef test_counts(): assert word_frequencies(['a','b','a']) == {'a':2,'b':1}\n",
+  "expected_behavior": "Count all words in one pass.",
+  "timeout_seconds": 10
+}
